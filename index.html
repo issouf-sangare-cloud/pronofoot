@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FootProno — Pronostics football</title><meta name="theme-color" content="#101b35"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png">
+<style>
+:root{--b:#14264b;--bd:#0b1730;--a:#19c37d;--bg:#f3f5f9;--t:#14213d;--m:#65718a;--l:#dfe5ef;--red:#d94b55;--gold:#f4bd50}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--t);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:10px 14px;min-height:42px;background:var(--a);color:#062b1d;font-weight:700}button:disabled{opacity:.5}
+.sec{background:#fff;color:var(--t);border:1px solid var(--l)}header{position:sticky;top:0;z-index:5;background:var(--b);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 3px 15px #101b3522}
+header h1{font-size:19px;margin:0;flex:1;letter-spacing:-.4px}header h1 span{color:var(--a)}header a{color:#fff;text-decoration:none;background:#ffffff20;padding:8px 11px;border-radius:9px}
+main{max-width:1050px;margin:auto;padding:18px 14px 80px}.hero{background:linear-gradient(120deg,#14264b,#203d70);color:white;border-radius:18px;padding:22px;margin-bottom:16px}.hero h2{margin:0 0 5px;font-size:23px}.hero p{margin:0;color:#d5deef}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}.stat{background:#fff;border:1px solid var(--l);border-radius:13px;padding:12px}.stat b{display:block;font-size:21px}.stat small{color:var(--m)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.toolbar input,.toolbar select{flex:1;min-width:140px;border:1px solid var(--l);border-radius:10px;background:#fff;padding:11px}
+#chips{display:flex;gap:8px;overflow:auto;padding:2px 0 13px}#chips button{white-space:nowrap;background:white;color:var(--m);border:1px solid var(--l);padding:8px 14px;min-height:38px}#chips .on{background:var(--b);color:white;border-color:var(--b)}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:13px}.match{background:white;border:1px solid var(--l);border-radius:15px;padding:14px;box-shadow:0 3px 12px #14264b08}.league{color:var(--m);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;display:flex;justify-content:space-between}.teams{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;text-align:center;padding:17px 0 12px;font-weight:750}.teams span:nth-child(2){color:var(--m);font-size:12px}.teams strong:last-child{text-align:right}.teams strong:first-child{text-align:left}.meta{color:var(--m);font-size:12px}.pick{margin-top:12px;background:#eefaf4;border:1px solid #c7efdc;border-radius:11px;padding:11px}.pick small{display:block;color:#34765b}.pick b{font-size:16px;color:#087849}.confidence{float:right;color:#34765b;font-size:12px;font-weight:700}.foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:8px}.foot button{background:var(--b);color:#fff}.tag{font-size:11px;padding:4px 8px;border-radius:99px;background:#eef1f7;color:#56627b}
+dialog{border:0;border-radius:18px;padding:20px;width:min(520px,94vw);max-height:90vh;color:var(--t)}dialog::backdrop{background:#081329aa}dialog h2{margin:0 0 12px}dialog p{white-space:pre-line}.detailgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.detailgrid div{background:#f3f5f9;padding:10px;border-radius:9px}.detailgrid small{display:block;color:var(--m)}
+.row{display:flex;gap:8px;justify-content:flex-end;margin-top:15px;flex-wrap:wrap}.empty{text-align:center;padding:35px;color:var(--m);grid-column:1/-1}
+footer{text-align:center;color:var(--m);font-size:12px;padding:24px 10px}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#14213d;color:#fff;padding:10px 16px;border-radius:99px;z-index:20}
+@media(max-width:520px){.stats{gap:7px}.stat{padding:10px}.stat b{font-size:18px}.hero h2{font-size:20px}header h1{font-size:17px}}
+</style></head><body>
+<header><h1>⚽ Foot<span>Prono</span></h1><a href="admin.html">⚙ Administration</a></header>
+<main>
+<section class="hero"><h2>Les pronostics football, en toute transparence.</h2><p>Analyses publiées manuellement · Accès 100 % gratuit · Historique des résultats</p></section>
+<section class="stats"><div class="stat"><b id="total">0</b><small>Pronostics publiés</small></div><div class="stat"><b id="won">0</b><small>Pronostics gagnés</small></div><div class="stat"><b id="rate">—</b><small>Taux de réussite*</small></div></section>
+<div class="toolbar"><input id="q" type="search" placeholder="Rechercher une équipe ou un championnat"><select id="date"><option value="all">Toutes les dates</option><option value="today">Aujourd'hui</option><option value="upcoming">À venir</option><option value="finished">Terminés</option></select></div>
+<div id="chips"></div><div id="grid"></div>
+<footer>* Calculé sur les pronostics réglés (gagnés/perdus). Les pronostics sont informatifs, sans garantie de résultat. Jouez de manière responsable et uniquement si vous êtes majeur.</footer>
+</main><dialog id="detail"></dialog><div id="toast" hidden role="status"></div>
+<script src="data.js"></script><script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=d=>{if(!d)return 'Date à confirmer';const x=new Date(d+'T12:00:00');return x.toLocaleDateString('fr-FR',{weekday:'short',day:'2-digit',month:'short'})};
+let data=window.FP||{matches:[],leagues:[]},league='Tous';
+function draw(){
+ const list=data.matches||[], settled=list.filter(x=>['Gagné','Perdu'].includes(x.status)),wins=settled.filter(x=>x.status==='Gagné').length;
+ $('#total').textContent=list.length;$('#won').textContent=wins;$('#rate').textContent=settled.length?Math.round(wins/settled.length*100)+'%':'—';
+ const leagues=['Tous',...new Set(list.map(x=>x.league).filter(Boolean))];
+ $('#chips').innerHTML=leagues.map(x=>`<button class="${league===x?'on':''}" data-league="${esc(x)}">${esc(x)}</button>`).join('');
+ const q=$('#q').value.toLowerCase().trim(),d=$('#date').value,today=new Date().toISOString().slice(0,10);
+ const filtered=list.filter(x=>(league==='Tous'||x.league===league)&&(!q||`${x.home} ${x.away} ${x.league}`.toLowerCase().includes(q))&&(d==='all'||(d==='today'&&x.date===today)||(d==='upcoming'&&x.date>=today&&x.status==='À venir')||(d==='finished'&&x.status!=='À venir')));
+ $('#grid').innerHTML=filtered.sort((a,b)=>(a.date||'').localeCompare(b.date||'')).map(x=>`<article class="match"><div class="league"><span>${esc(x.league||'Football')}</span><span>${esc(x.status||'À venir')}</span></div><div class="teams"><strong>${esc(x.home)}</strong><span>VS</span><strong>${esc(x.away)}</strong></div><div class="meta">${fmt(x.date)} · ${esc(x.time||'Heure à confirmer')}</div><div class="pick"><small>PRONOSTIC</small><b>${esc(x.pick||'À définir')}</b><span class="confidence">${x.confidence?esc(x.confidence)+'%':''}</span></div><div class="foot"><span class="tag">${esc(x.market||'Marché')}</span><button data-detail="${esc(x.id)}">Voir l'analyse</button></div></article>`).join('')||'<p class="empty">Aucun pronostic correspondant.</p>';
+}
+function detail(id){const x=data.matches.find(a=>String(a.id)===String(id));if(!x)return;$('#detail').innerHTML=`<h2>${esc(x.home)} – ${esc(x.away)}</h2><p class="meta">${esc(x.league)} · ${fmt(x.date)} · ${esc(x.time||'')}</p><div class="pick"><small>PRONOSTIC PROPOSÉ</small><b>${esc(x.pick)}</b>${x.odds?`<span class="confidence">Cote indicative : ${esc(x.odds)}</span>`:''}</div><h3>Analyse</h3><p>${esc(x.analysis||'Aucune analyse détaillée publiée.')}</p><div class="detailgrid"><div><small>Forme domicile</small><b>${esc(x.homeForm||'Non renseignée')}</b></div><div><small>Forme extérieur</small><b>${esc(x.awayForm||'Non renseignée')}</b></div><div><small>Confiance estimée</small><b>${x.confidence?esc(x.confidence)+'%':'Non renseignée'}</b></div><div><small>Résultat</small><b>${esc(x.status||'À venir')}${x.score?' · '+esc(x.score):''}</b></div></div><div class="row"><button class="sec" onclick="document.querySelector('#detail').close()">Fermer</button></div>`;$('#detail').showModal()}
+document.body.addEventListener('click',e=>{let b=e.target.closest('[data-league]'),d=e.target.closest('[data-detail]');if(b){league=b.dataset.league;draw()}if(d)detail(d.dataset.detail)});
+$('#q').oninput=draw;$('#date').onchange=draw;
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+draw();
+</script></body></html>
